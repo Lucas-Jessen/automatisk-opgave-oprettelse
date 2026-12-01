@@ -254,7 +254,9 @@ $('login-form').addEventListener('submit', async (event) => {
       ? 'Forkert e-mail eller adgangskode.'
       : `Propbinder svarede ${result.status}. Prøv igen.`);
     const login = await result.json();
-    const token = normalizeBearer(login && login.bearer);
+    // Since late 2026 Propbinder returns a real access token in "token" (with "tokenExpiresAt");
+    // "bearer" is then only the user's id and no longer accepted. Older logins only had "bearer".
+    const token = normalizeBearer(login && (login.token || login.bearer));
     if (!token) throw new Error('Propbinder returnerede intet login.');
     store.set(TOKEN_KEY, token);
     $('password').value = '';

@@ -20,7 +20,7 @@ Siden kalder Propbinders web-API (`https://propbinder-api.azurewebsites.net/`) d
 
 | Formål | Kald |
 | --- | --- |
-| Login | `POST api/Website/Login` `{email, password}` → `{bearer}` |
+| Login | `POST api/Website/Login` `{email, password}` → `{token, tokenExpiresAt, bearer}`. Siden sender `Authorization: Bearer <token>`. Siden ca. 1.12.2026 er `bearer` kun brugerens id og virker ikke længere som login. |
 | Brugerinfo / afdeling | `GET api/WebSite/Company/User/UserInfo`, `GET api/Website/Company/User` |
 | Typer / timetyper / ejendomme | `GET api/Activity/ActivityTypes`, `GET api/Website/PriceGroup`, `GET api/PropertyLease/GetPropertyList` |
 | Overlap-tjek | `POST api/Activity/CheckConflict?isUpdate=false` |
